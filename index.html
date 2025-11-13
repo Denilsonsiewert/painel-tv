@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Painel Rotativo</title>
+  <style>
+    body { margin: 0; overflow: hidden; background-color: #000; }
+    iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: none; }
+    iframe.active { display: block; }
+  </style>
+</head>
+<body>
+  <iframe id="link1" src="http://sfm-andon.weg.net/Andon?parameters=229:72;236:0;5457:40;328:40;3556:40;349:54;5490:54;2435:54;1921:62:1992:66;3378:55;4144:0;4145:0&hiddenColumns=2&itemsPerPage=11&order=machine&zoom=>
+  http://10.1.132.57:3001/tools/vision-weg/dashboard/camera/1</iframe>
+  <script>
+    const iframes = [document.getElementById('link1'), document.getElementById('link2')];
+    let current = 0;
+    const interval = 30000; // 30 segundos por link
+    function showNext() {
+      iframes[current].classList.remove('active');
+      current = (current + 1) % iframes.length;
+      iframes[current].classList.add('active');
+    }
+    iframes[current].classList.add('active');
+    setInterval(showNext, interval);
+  </script>
+</body>
